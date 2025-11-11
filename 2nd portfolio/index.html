@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Editable Template</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">B</div>
+        <div>
+          <h1 id="site-name">Bondhu</h1>
+          <div id="site-role" class="muted">Frontend Developer</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button id="themeToggle" class="btn ghost">Toggle</button>
+    </header>
+
+    <main>
+      <section class="hero" id="about">
+        <div class="hero-left">
+          <h2 id="hero-title">হাই, আমি <span id="hero-name">Bondhu</span></h2>
+          <p id="hero-bio" class="muted">আমি responsive, clean এবং fast ওয়েবসাইট বানাই। HTML, CSS, JavaScript দিয়ে interactive UI তৈরি করতে পারি।</p>
+          <div class="actions">
+            <a id="download-resume" class="btn" href="resume.pdf" download>Download Resume</a>
+            <a class="btn ghost" href="#projects">My Work</a>
+          </div>
+        </div>
+
+        <aside class="profile-card">
+          <!-- profile image (replace profile.jpg in same folder) -->
+          <div class="profile-wrap">
+            <img id="profile-img" src="profile.jpg" alt="profile image">
+          </div>
+          <h3 id="profile-name">Bondhu</h3>
+          <div class="muted" id="profile-location">Dhaka, Bangladesh</div>
+        </aside>
+      </section>
+
+      <section class="card projects" id="projects">
+        <h3>Projects</h3>
+        <div id="projects-list" class="projects-grid">
+          <!-- project cards inserted by script.js -->
+        </div>
+      </section>
+
+      <section class="card contact" id="contact">
+        <h3>Contact Me</h3>
+        <p class="muted">Send me a message — I will reply soon.</p>
+
+        <!-- NOTE: form sends to backend at /send (server.js) -->
+        <form id="contactForm" class="contact-form">
+          <input name="name" id="input-name" type="text" placeholder="Your name" required>
+          <input name="email" id="input-email" type="email" placeholder="Your email" required>
+          <textarea name="message" id="input-message" rows="5" placeholder="Your message" required></textarea>
+          <div class="form-actions">
+            <button type="submit" class="btn">Send Message</button>
+            <button type="button" id="clearBtn" class="btn ghost">Clear</button>
+          </div>
+          <p id="form-status" class="muted small"></p>
+        </form>
+      </section>
+
+    </main>
+
+    <footer class="footer muted">
+      © <span id="year"></span> <span id="footer-name">Bondhu</span> — Built with ❤️
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Gallery Website</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #141414;
+    color: white;
+    min-height: 100vh;
+  }
+
+  header {
+    text-align: center;
+    padding: 25px;
+    background: #e50914;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+
+  .gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    padding: 25px;
+    justify-items: center;
+  }
+
+  .photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .photo img {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    transition: transform 0.4s ease, filter 0.3s ease;
+  }
+
+  .photo:hover img {
+    transform: scale(1.1);
+    filter: brightness(0.8);
+  }
+
+  .photo::after {
+    content: 'View';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    color: #fff;
+    background: rgba(229, 9, 20, 0.85);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    opacity: 0;
+    transition: all 0.3s ease;
+  }
+
+  .photo:hover::after {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  /* Popup (Lightbox) */
+  .lightbox {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .lightbox img {
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 10px;
+  }
+
+  .lightbox.active {
+    display: flex;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+  }
+
+  .Link-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    padding: 25px;
+    justify-items: center;
+    color: #fff;
+  }
+  
+  
+  @media (max-width: 600px) {
+    header {
+      font-size: 22px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>📸 My Gallery</header>
+
+<div class="gallery-container">
+  <div class="photo"><img src="https://picsum.photos/500?random=1" alt="Gallery Image"></div>
+  <div class="photo"><img src="https://picsum.photos/500?random=2" alt="Gallery Image"></div>
+  <div class="photo"><img src="https://picsum.photos/500?random=3" alt="Gallery Image"></div>
+  <div class="photo"><img src="https://picsum.photos/500?random=4" alt="Gallery Image"></div>
+  <div class="photo"><img src="https://picsum.photos/500?random=5" alt="Gallery Image"></div>
+  <div class="photo"><img src="https://picsum.photos/500?random=6" alt="Gallery Image"></div>
+  <div class="photo"><img src="https://picsum.photos/500?random=7" alt="Gallery Image"></div>
+  <div class="photo"><img src="https://picsum.photos/500?random=8" alt="Gallery Image"></div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <span class="close-btn" id="closeBtn">&times;</span>
+  <img id="lightboxImg" src="" alt="Expanded Image">
+</div>
+
+         <div class="Link-container">
+          <a href="/another/index.html">Home</a>
+         </div>
+
+
+
+<script>
+  const photos = document.querySelectorAll('.photo img');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const closeBtn = document.getElementById('closeBtn');
+
+  photos.forEach(photo => {
+    photo.addEventListener('click', () => {
+      lightbox.classList.add('active');
+      lightboxImg.src = photo.src;
+    });
+  });
+
+  closeBtn.addEventListener('click', () => {
+    lightbox.classList.remove('active');
+  });
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target !== lightboxImg) {
+      lightbox.classList.remove('active');
+    }
+  });
+</script>
+
+</body>
+</html>
